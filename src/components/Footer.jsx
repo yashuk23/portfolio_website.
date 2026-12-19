@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUp, Github, Linkedin, Mail } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 
@@ -7,9 +6,15 @@ export function Footer() {
   const [showTop, setShowTop] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setShowTop(window.scrollY > 450);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    const heroEl = document.getElementById('home');
+    if (!heroEl) return undefined;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setShowTop(!entry.isIntersecting),
+      { threshold: 0 }
+    );
+    observer.observe(heroEl);
+    return () => observer.disconnect();
   }, []);
 
   const scrollToTop = () => {
@@ -31,7 +36,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub"
-              className="rounded-lg border border-teal-700/15 bg-white/80 p-2 text-[#1e434a] shadow-xs transition-colors hover:border-teal-600/45 hover:text-teal-700"
+              className="rounded-lg border border-teal-700/15 bg-white/85 p-2 text-[#1e434a] shadow-2xs transition-colors hover:border-teal-600/45 hover:text-teal-700"
             >
               <Github className="h-4 w-4" />
             </a>
@@ -40,14 +45,14 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
-              className="rounded-lg border border-teal-700/15 bg-white/80 p-2 text-[#1e434a] shadow-xs transition-colors hover:border-teal-600/45 hover:text-teal-700"
+              className="rounded-lg border border-teal-700/15 bg-white/85 p-2 text-[#1e434a] shadow-2xs transition-colors hover:border-teal-600/45 hover:text-teal-700"
             >
               <Linkedin className="h-4 w-4" />
             </a>
             <a
               href={`mailto:${personalInfo.email}`}
               aria-label="Email"
-              className="rounded-lg border border-teal-700/15 bg-white/80 p-2 text-[#1e434a] shadow-xs transition-colors hover:border-teal-600/45 hover:text-orange-600"
+              className="rounded-lg border border-teal-700/15 bg-white/85 p-2 text-[#1e434a] shadow-2xs transition-colors hover:border-teal-600/45 hover:text-orange-600"
             >
               <Mail className="h-4 w-4" />
             </a>
@@ -55,22 +60,16 @@ export function Footer() {
         </div>
       </footer>
 
-      <AnimatePresence>
-        {showTop && (
-          <motion.button
-            type="button"
-            onClick={scrollToTop}
-            aria-label="Back to top"
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 12 }}
-            transition={{ duration: 0.2 }}
-            className="fixed right-4 bottom-4 z-40 flex h-11 w-11 items-center justify-center rounded-xl border border-teal-700/20 bg-white/90 text-teal-800 shadow-lg backdrop-blur-md transition-colors hover:bg-teal-600 hover:text-white sm:right-6 sm:bottom-6"
-          >
-            <ArrowUp className="h-4 w-4" />
-          </motion.button>
-        )}
-      </AnimatePresence>
+      {showTop && (
+        <button
+          type="button"
+          onClick={scrollToTop}
+          aria-label="Back to top"
+          className="fixed right-4 bottom-4 z-40 flex h-11 w-11 items-center justify-center rounded-xl border border-teal-700/20 bg-white/95 text-teal-800 shadow-md transition-transform duration-150 hover:-translate-y-0.5 hover:bg-teal-600 hover:text-white sm:right-6 sm:bottom-6"
+        >
+          <ArrowUp className="h-4 w-4" />
+        </button>
+      )}
     </>
   );
 }

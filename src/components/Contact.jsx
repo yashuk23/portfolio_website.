@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
 import {
   AlertCircle,
   Check,
@@ -139,13 +138,7 @@ export function Contact() {
 
         <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
           {/* Contact Info & Resume Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.5 }}
-            className="glass-card flex flex-col justify-between rounded-2xl p-6 sm:p-8 lg:col-span-5"
-          >
+          <div className="glass-card flex flex-col justify-between rounded-2xl p-6 sm:p-8 lg:col-span-5">
             <div>
               <h3 className="font-[var(--font-display)] text-xl font-bold text-[#0f292e]">
                 Direct Channels
@@ -210,16 +203,12 @@ export function Contact() {
                 <span>Download Resume (PDF)</span>
               </a>
             </div>
-          </motion.div>
+          </div>
 
           {/* Contact Form */}
-          <motion.form
+          <form
             onSubmit={handleSubmit}
             noValidate
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.5, delay: 0.08 }}
             className="glass-card rounded-2xl p-6 sm:p-8 lg:col-span-7"
           >
             <div className="grid gap-5 sm:grid-cols-2">
@@ -359,7 +348,7 @@ export function Contact() {
                 </span>
               )}
             </div>
-          </motion.form>
+          </form>
         </div>
       </div>
     </section>

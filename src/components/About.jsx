@@ -1,42 +1,50 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion, useInView, useReducedMotion } from 'framer-motion';
 import { aboutStats } from '../data/portfolioData';
 import { SectionHeading } from './SectionHeading';
 
 function AnimatedStat({ value, decimals = 0, suffix = '' }) {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, amount: 0.5 });
-  const prefersReducedMotion = useReducedMotion();
-  const [displayValue, setDisplayValue] = useState(
-    prefersReducedMotion ? value.toFixed(decimals) : (0).toFixed(decimals)
-  );
+  const [displayValue, setDisplayValue] = useState(value.toFixed(decimals));
 
   useEffect(() => {
-    if (!isInView) return;
-    if (prefersReducedMotion) {
-      setDisplayValue(value.toFixed(decimals));
-      return;
-    }
+    const el = ref.current;
+    if (!el) return undefined;
+
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+    if (prefersReducedMotion) return undefined;
 
     let rafId;
-    const duration = 900;
-    const start = performance.now();
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        const duration = 700;
+        const start = performance.now();
 
-    const tick = (now) => {
-      const progress = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      const current = value * eased;
-      setDisplayValue(current.toFixed(decimals));
-      if (progress < 1) {
+        const tick = (now) => {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          setDisplayValue((value * eased).toFixed(decimals));
+          if (progress < 1) {
+            rafId = requestAnimationFrame(tick);
+          } else {
+            setDisplayValue(value.toFixed(decimals));
+          }
+        };
+
         rafId = requestAnimationFrame(tick);
-      } else {
-        setDisplayValue(value.toFixed(decimals));
-      }
-    };
+      },
+      { threshold: 0.4 }
+    );
 
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
-  }, [isInView, value, decimals, prefersReducedMotion]);
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, [value, decimals]);
 
   return (
     <span ref={ref} className="tabular-nums">
@@ -58,13 +66,7 @@ export function About() {
 
         <div className="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
           {/* Narrative */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.5 }}
-            className="glass-card space-y-4 rounded-2xl p-6 sm:space-y-5 sm:p-8 lg:col-span-7"
-          >
+          <div className="glass-card space-y-4 rounded-2xl p-6 sm:space-y-5 sm:p-8 lg:col-span-7">
             <p className="text-sm leading-relaxed text-[#0f292e] sm:text-base">
               I&apos;m <span className="font-bold text-teal-800">Yash Kanawade</span>,
               currently pursuing a Bachelor of Engineering in Computer Engineering at{' '}
@@ -86,18 +88,14 @@ export function About() {
               entry-level opportunities where I can contribute, learn and grow as an
               engineer.
             </p>
-          </motion.div>
+          </div>
 
           {/* Stats Grid */}
           <div className="grid grid-cols-2 gap-3.5 sm:gap-4 lg:col-span-5">
-            {aboutStats.map((stat, idx) => (
-              <motion.div
+            {aboutStats.map((stat) => (
+              <div
                 key={stat.id}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 0.45, delay: idx * 0.08 }}
-                className="glass-card group rounded-2xl p-4 transition-all duration-300 hover:-translate-y-1 hover:border-teal-500/40 sm:p-5"
+                className="glass-card group rounded-2xl p-4 transition-transform duration-200 hover:-translate-y-0.5 hover:border-teal-500/40 sm:p-5"
               >
                 <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-teal-700 sm:text-xs">
                   {stat.label}
@@ -109,8 +107,8 @@ export function About() {
                     suffix={stat.suffix}
                   />
                 </p>
-                <div className="mt-3 h-1 w-8 rounded-full bg-gradient-to-r from-teal-500 to-orange-500 transition-all duration-300 group-hover:w-14" />
-              </motion.div>
+                <div className="mt-3 h-1 w-8 rounded-full bg-gradient-to-r from-teal-500 to-orange-500 transition-all duration-200 group-hover:w-14" />
+              </div>
             ))}
           </div>
         </div>

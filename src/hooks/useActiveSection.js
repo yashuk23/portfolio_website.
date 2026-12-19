@@ -4,34 +4,39 @@ export function useActiveSection(sectionIds) {
   const [activeSection, setActiveSection] = useState(sectionIds[0] || 'home');
 
   useEffect(() => {
-    const updateActive = () => {
-      const scrollY = window.scrollY;
-      const offset = 120;
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
 
-      // If near the very bottom of the page, highlight the last section
-      if (
-        window.innerHeight + scrollY >=
-        document.documentElement.scrollHeight - 40
-      ) {
-        setActiveSection(sectionIds[sectionIds.length - 1]);
-        return;
-      }
+    if (elements.length === 0) return undefined;
 
-      let current = sectionIds[0] || 'home';
-      for (const id of sectionIds) {
-        const el = document.getElementById(id);
-        if (!el) continue;
-        const top = el.getBoundingClientRect().top + scrollY - offset;
-        if (scrollY >= top) {
-          current = id;
+    const visible = new Set();
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            visible.add(entry.target.id);
+          } else {
+            visible.delete(entry.target.id);
+          }
+        });
+
+        for (const id of sectionIds) {
+          if (visible.has(id)) {
+            setActiveSection(id);
+            break;
+          }
         }
+      },
+      {
+        rootMargin: '-20% 0px -55% 0px',
+        threshold: 0,
       }
-      setActiveSection(current);
-    };
+    );
 
-    updateActive();
-    window.addEventListener('scroll', updateActive, { passive: true });
-    return () => window.removeEventListener('scroll', updateActive);
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
   }, [sectionIds]);
 
   return activeSection;

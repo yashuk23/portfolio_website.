@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import { Award, Calendar, GraduationCap } from 'lucide-react';
 import { education } from '../data/portfolioData';
 import { SectionHeading } from './SectionHeading';
@@ -13,16 +12,10 @@ export function Education() {
           subtitle="Focused on computer engineering principles, software architecture, and problem-solving."
         />
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.5 }}
-          className="glass-card rounded-2xl p-6 sm:p-8"
-        >
+        <div className="glass-card rounded-2xl p-6 sm:p-8">
           <div className="flex flex-col justify-between gap-4 border-b border-teal-700/15 pb-6 md:flex-row md:items-center">
             <div className="flex items-start gap-4">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-teal-600 to-emerald-500 text-white shadow-md shadow-teal-600/20">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-teal-600 to-emerald-500 text-white shadow-sm">
                 <GraduationCap className="h-6 w-6" />
               </div>
               <div>
@@ -43,7 +36,7 @@ export function Education() {
                 <Calendar className="h-3.5 w-3.5 text-orange-500" />
                 {education.duration}
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-orange-500 to-amber-500 px-3 py-1.5 font-mono text-xs font-bold text-white shadow-xs">
+              <span className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-orange-500 to-amber-500 px-3 py-1.5 font-mono text-xs font-bold text-white shadow-2xs">
                 CGPA: {education.cgpa}
               </span>
             </div>
@@ -60,7 +53,7 @@ export function Education() {
               </li>
             ))}
           </ul>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

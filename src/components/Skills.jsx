@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import { Code2, Cpu, Database, Layout, Server, Wrench } from 'lucide-react';
 import { skillCategories } from '../data/skills';
 import { SectionHeading } from './SectionHeading';
@@ -36,18 +35,14 @@ export function Skills() {
             const Icon = iconMap[category.iconName] || Code2;
             const accent = accentStyles[idx % accentStyles.length];
             return (
-              <motion.div
+              <div
                 key={category.id}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.35, delay: idx * 0.04 }}
-                className="glass-card group rounded-2xl p-5 transition-all duration-300 hover:-translate-y-1 hover:border-teal-500/45 sm:p-6"
+                className="glass-card group rounded-2xl p-5 transition-transform duration-200 hover:-translate-y-0.5 hover:border-teal-500/45 sm:p-6"
               >
                 <div className="mb-4 flex items-center justify-between gap-3 sm:mb-5">
                   <div className="flex items-center gap-3">
                     <div
-                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ring-1 transition-transform duration-300 group-hover:scale-105 ${accent}`}
+                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ring-1 transition-transform duration-200 group-hover:scale-105 ${accent}`}
                     >
                       <Icon className="h-5 w-5" />
                     </div>
@@ -56,7 +51,7 @@ export function Skills() {
                     </h3>
                   </div>
 
-                  <span className="rounded-full border border-teal-700/15 bg-white/80 px-2 py-0.5 font-mono text-[11px] font-semibold text-teal-700">
+                  <span className="rounded-full border border-teal-700/15 bg-white/85 px-2 py-0.5 font-mono text-[11px] font-semibold text-teal-700">
                     {category.skills.length}
                   </span>
                 </div>
@@ -65,13 +60,13 @@ export function Skills() {
                   {category.skills.map((skill) => (
                     <li
                       key={skill}
-                      className="rounded-lg border border-teal-700/15 bg-white/85 px-2.5 py-1.5 font-mono text-xs font-medium text-[#1e434a] shadow-2xs transition-colors group-hover:border-teal-600/35 sm:px-3"
+                      className="rounded-lg border border-teal-700/15 bg-white/90 px-2.5 py-1.5 font-mono text-xs font-medium text-[#1e434a] shadow-2xs transition-colors group-hover:border-teal-600/35 sm:px-3"
                     >
                       {skill}
                     </li>
                   ))}
                 </ul>
-              </motion.div>
+              </div>
             );
           })}
         </div>

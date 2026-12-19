@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import {
   Award,
   BadgeCheck,
@@ -34,18 +33,14 @@ export function Achievements() {
         />
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {achievements.map((item, idx) => {
+          {achievements.map((item) => {
             const Icon = iconMap[item.iconName] || Award;
             return (
-              <motion.div
+              <div
                 key={item.id}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.4, delay: idx * 0.04 }}
-                className="glass-card group flex items-start gap-4 rounded-2xl p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-teal-500/40"
+                className="glass-card group flex items-start gap-4 rounded-2xl p-5 transition-transform duration-200 hover:-translate-y-0.5 hover:border-teal-500/40"
               >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-orange-500/15 to-amber-500/20 text-orange-600 ring-1 ring-orange-500/25 transition-transform duration-300 group-hover:scale-105">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-orange-500/15 to-amber-500/20 text-orange-600 ring-1 ring-orange-500/25 transition-transform duration-200 group-hover:scale-105">
                   <Icon className="h-5 w-5" />
                 </div>
 
@@ -60,7 +55,7 @@ export function Achievements() {
                     {item.subtitle}
                   </p>
                 </div>
-              </motion.div>
+              </div>
             );
           })}
         </div>

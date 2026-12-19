@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import {
   CheckCircle2,
   Clock,
@@ -26,8 +26,7 @@ function ProjectVisual({ project }) {
 
   if (project.image) {
     return (
-      <div className="overflow-hidden rounded-xl border border-teal-700/20 bg-[#0f292e] shadow-md">
-        {/* Clean Browser / Device Frame Chrome */}
+      <div className="overflow-hidden rounded-xl border border-teal-700/20 bg-[#0f292e] shadow-sm">
         <div className="flex items-center justify-between border-b border-teal-200/15 bg-[#0a1f24] px-3.5 py-2">
           <div className="flex items-center gap-1.5">
             <span className="h-2 w-2 rounded-full bg-rose-400" />
@@ -43,8 +42,11 @@ function ProjectVisual({ project }) {
           <img
             src={project.image}
             alt={`${project.title} preview`}
+            width={800}
+            height={500}
             loading="lazy"
-            className={`h-full w-full transition-transform duration-500 group-hover:scale-[1.03] ${
+            decoding="async"
+            className={`h-full w-full transition-transform duration-300 group-hover:scale-[1.02] ${
               project.imageFit === 'contain'
                 ? 'object-contain p-1.5'
                 : 'object-cover object-top'
@@ -73,7 +75,7 @@ function ProjectActions({ project, onOpenDetails }) {
           href={project.liveUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-500 px-4 py-2.5 text-xs font-semibold text-white shadow-md shadow-teal-600/20 transition-all hover:brightness-110"
+          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-500 px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition-opacity hover:opacity-95"
         >
           <ExternalLink className="h-3.5 w-3.5" />
           <span>Live Demo</span>
@@ -90,7 +92,7 @@ function ProjectActions({ project, onOpenDetails }) {
           href={project.githubUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 rounded-xl border border-teal-700/20 bg-white/85 px-4 py-2.5 text-xs font-semibold text-[#0f292e] shadow-2xs transition-all hover:border-teal-600/45 hover:bg-white"
+          className="inline-flex items-center gap-2 rounded-xl border border-teal-700/20 bg-white/90 px-4 py-2.5 text-xs font-semibold text-[#0f292e] shadow-2xs transition-colors hover:border-teal-600/45 hover:bg-white"
         >
           <Github className="h-3.5 w-3.5 text-teal-700" />
           <span>GitHub</span>
@@ -100,7 +102,7 @@ function ProjectActions({ project, onOpenDetails }) {
       <button
         type="button"
         onClick={() => onOpenDetails(project)}
-        className="inline-flex items-center gap-2 rounded-xl border border-teal-700/15 bg-white/65 px-4 py-2.5 text-xs font-semibold text-[#2c4a52] transition-colors hover:border-orange-500/40 hover:bg-white hover:text-[#0f292e]"
+        className="inline-flex items-center gap-2 rounded-xl border border-teal-700/15 bg-white/75 px-4 py-2.5 text-xs font-semibold text-[#2c4a52] transition-colors hover:border-orange-500/40 hover:bg-white hover:text-[#0f292e]"
       >
         <Eye className="h-3.5 w-3.5 text-orange-500" />
         <span>View Details</span>
@@ -158,10 +160,10 @@ export function Projects() {
                 key={opt.id}
                 type="button"
                 onClick={() => setActiveFilter(opt.id)}
-                className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition-all ${
+                className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors duration-150 ${
                   activeFilter === opt.id
-                    ? 'bg-gradient-to-r from-teal-600 to-emerald-500 text-white shadow-sm shadow-teal-600/20'
-                    : 'border border-teal-700/15 bg-white/75 text-[#2c4a52] hover:bg-white'
+                    ? 'bg-gradient-to-r from-teal-600 to-emerald-500 text-white shadow-xs'
+                    : 'border border-teal-700/15 bg-white/85 text-[#2c4a52] hover:bg-white'
                 }`}
               >
                 {opt.label}
@@ -172,13 +174,7 @@ export function Projects() {
 
         {/* Featured Prominent Project Card */}
         {featuredProject && (
-          <motion.article
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.4 }}
-            className="glass-card group mb-6 rounded-2xl border-teal-500/35 p-5 transition-all duration-300 hover:border-teal-500/60 sm:mb-8 sm:p-8"
-          >
+          <article className="glass-card group mb-6 rounded-2xl border-teal-500/35 p-5 transition-colors duration-200 hover:border-teal-500/60 sm:mb-8 sm:p-8">
             <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-8">
               <div className="lg:col-span-6">
                 <ProjectVisual project={featuredProject} />
@@ -219,7 +215,7 @@ export function Projects() {
                   {featuredProject.techStack.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-md border border-teal-700/15 bg-white/85 px-2.5 py-1 font-mono text-xs font-medium text-[#1e434a]"
+                      className="rounded-md border border-teal-700/15 bg-white/90 px-2.5 py-1 font-mono text-xs font-medium text-[#1e434a]"
                     >
                       {tech}
                     </span>
@@ -232,19 +228,15 @@ export function Projects() {
                 />
               </div>
             </div>
-          </motion.article>
+          </article>
         )}
 
         {/* Projects Grid */}
         <div className="grid gap-6 md:grid-cols-2">
-          {gridProjects.map((project, idx) => (
-            <motion.article
+          {gridProjects.map((project) => (
+            <article
               key={project.id}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.4, delay: idx * 0.06 }}
-              className="glass-card group flex flex-col justify-between rounded-2xl p-5 transition-all duration-300 hover:-translate-y-1 hover:border-teal-500/45 sm:p-6"
+              className="glass-card group flex flex-col justify-between rounded-2xl p-5 transition-transform duration-200 hover:-translate-y-0.5 hover:border-teal-500/45 sm:p-6"
             >
               <div>
                 <ProjectVisual project={project} />
@@ -275,7 +267,7 @@ export function Projects() {
                   {project.techStack.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-md border border-teal-700/15 bg-white/85 px-2.5 py-1 font-mono text-[11px] font-medium text-[#1e434a]"
+                      className="rounded-md border border-teal-700/15 bg-white/90 px-2.5 py-1 font-mono text-[11px] font-medium text-[#1e434a]"
                     >
                       {tech}
                     </span>
@@ -287,7 +279,7 @@ export function Projects() {
                 project={project}
                 onOpenDetails={setSelectedProject}
               />
-            </motion.article>
+            </article>
           ))}
         </div>
       </div>
@@ -295,21 +287,22 @@ export function Projects() {
       {/* Project Details Modal */}
       <AnimatePresence>
         {selectedProject && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={{ duration: 0.15 }}
             onClick={() => setSelectedProject(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#0f292e]/50 p-4 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#0f292e]/65 p-4"
             role="dialog"
             aria-modal="true"
             aria-labelledby="project-modal-title"
           >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.96, y: 12 }}
+            <m.div
+              initial={{ opacity: 0, scale: 0.97, y: 8 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 12 }}
-              transition={{ duration: 0.2 }}
+              exit={{ opacity: 0, scale: 0.97, y: 8 }}
+              transition={{ duration: 0.18, ease: 'easeOut' }}
               onClick={(e) => e.stopPropagation()}
               className="max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-teal-700/20 bg-[#f4fbf9] p-5 shadow-2xl sm:p-8"
             >
@@ -340,6 +333,9 @@ export function Projects() {
                   <img
                     src={selectedProject.image}
                     alt={`${selectedProject.title} preview`}
+                    width={800}
+                    height={500}
+                    decoding="async"
                     className={`aspect-[16/10] w-full ${
                       selectedProject.imageFit === 'contain'
                         ? 'object-contain p-1.5'
@@ -392,7 +388,7 @@ export function Projects() {
                     href={selectedProject.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-500 px-4 py-2.5 text-xs font-semibold text-white transition-all hover:brightness-110"
+                    className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-500 px-4 py-2.5 text-xs font-semibold text-white transition-opacity hover:opacity-95"
                   >
                     <ExternalLink className="h-3.5 w-3.5" />
                     <span>Open Live Demo</span>
@@ -409,15 +405,15 @@ export function Projects() {
                     href={selectedProject.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl border border-teal-700/20 bg-white px-4 py-2.5 text-xs font-semibold text-[#0f292e] transition-all hover:border-teal-600/45"
+                    className="inline-flex items-center gap-2 rounded-xl border border-teal-700/20 bg-white px-4 py-2.5 text-xs font-semibold text-[#0f292e] transition-colors hover:border-teal-600/45"
                   >
                     <Github className="h-3.5 w-3.5 text-teal-700" />
                     <span>View Repository</span>
                   </a>
                 )}
               </div>
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
         )}
       </AnimatePresence>
     </section>

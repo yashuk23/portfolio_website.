@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import {
   ArrowRight,
   Check,
@@ -74,15 +74,15 @@ export function Hero() {
       <div className="relative mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-10">
           {/* Left Column: Intro & CTAs */}
-          <motion.div
+          <m.div
             variants={containerVariants}
             initial="hidden"
             animate="visible"
             className="min-w-0 lg:col-span-7"
           >
-            <motion.div
+            <m.div
               variants={itemVariants}
-              className="mb-5 inline-flex max-w-full items-center gap-2 rounded-full border border-teal-600/20 bg-white/75 px-3.5 py-1.5 text-xs font-medium text-teal-900 shadow-sm backdrop-blur-md"
+              className="mb-5 inline-flex max-w-full items-center gap-2 rounded-full border border-teal-600/20 bg-white/85 px-3.5 py-1.5 text-xs font-medium text-teal-900 shadow-xs"
             >
               <span className="relative flex h-2 w-2 shrink-0">
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
@@ -90,16 +90,16 @@ export function Hero() {
               <span className="truncate">
                 Open to Software Development Internships &amp; Entry-Level Roles
               </span>
-            </motion.div>
+            </m.div>
 
-            <motion.p
+            <m.p
               variants={itemVariants}
               className="mb-2 font-mono text-sm font-semibold tracking-wide text-teal-700"
             >
               Hi, I&apos;m {personalInfo.name}
-            </motion.p>
+            </m.p>
 
-            <motion.h1
+            <m.h1
               variants={itemVariants}
               className="font-[var(--font-display)] text-3xl font-bold tracking-tight text-[#0f292e] sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]"
             >
@@ -107,9 +107,9 @@ export function Hero() {
               <span className="bg-gradient-to-r from-teal-600 via-emerald-600 to-orange-500 bg-clip-text text-transparent">
                 Solving Real Problems.
               </span>
-            </motion.h1>
+            </m.h1>
 
-            <motion.p
+            <m.p
               variants={itemVariants}
               className="mt-4 font-mono text-xs font-medium leading-relaxed text-[#2c4a52] sm:mt-5 sm:text-sm"
             >
@@ -117,19 +117,19 @@ export function Hero() {
               Software Developer <span className="text-orange-500">|</span> Java{' '}
               <span className="text-orange-500">|</span> MERN Stack{' '}
               <span className="text-orange-500">|</span> DSA
-            </motion.p>
+            </m.p>
 
-            <motion.p
+            <m.p
               variants={itemVariants}
               className="mt-4 max-w-xl text-sm leading-relaxed text-[#3b5960] sm:mt-5 sm:text-base lg:text-lg"
             >
               I&apos;m a Computer Engineering student passionate about software
               development, problem-solving and building practical applications. I enjoy
               turning ideas into scalable and user-friendly software solutions.
-            </motion.p>
+            </m.p>
 
             {/* Primary & Secondary CTAs */}
-            <motion.div
+            <m.div
               variants={itemVariants}
               className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center"
             >
@@ -165,10 +165,10 @@ export function Hero() {
                 <Send className="h-4 w-4 text-orange-600" />
                 <span>Contact Me</span>
               </a>
-            </motion.div>
+            </m.div>
 
             {/* Social & Quick Copy Links */}
-            <motion.div
+            <m.div
               variants={itemVariants}
               className="mt-7 flex flex-wrap items-center gap-3 border-t border-teal-700/15 pt-6"
             >
@@ -223,14 +223,14 @@ export function Hero() {
                   </>
                 )}
               </button>
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
 
           {/* Right Column: Interactive Developer Workbench Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
+          <m.div
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.45, delay: 0.12, ease: 'easeOut' }}
             className="min-w-0 lg:col-span-5"
           >
             <div className="glass-card rounded-2xl p-1.5">
@@ -359,7 +359,7 @@ export function Hero() {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </div>
     </section>
