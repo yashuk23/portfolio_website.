@@ -277,11 +277,15 @@ export function Projects() {
               </div>
 
               {selectedProject.image && (
-                <div className="mt-4 overflow-hidden rounded-xl border border-teal-700/20">
+                <div className="mt-4 overflow-hidden rounded-xl border border-teal-700/20 bg-[#0f292e]">
                   <img
                     src={selectedProject.image}
                     alt={`${selectedProject.title} preview`}
-                    className="aspect-[16/10] w-full object-cover object-top"
+                    className={`aspect-[16/10] w-full ${
+                      selectedProject.imageFit === 'contain'
+                        ? 'object-contain p-1'
+                        : 'object-cover object-top'
+                    }`}
                   />
                 </div>
               )}

@@ -63,18 +63,10 @@ export function Hero() {
       id="home"
       className="relative flex min-h-screen items-center overflow-hidden pt-24 pb-16 sm:pt-28 sm:pb-24"
     >
-      {/* Subtle Architectural Grid & Energetic Ambient Washes */}
+      {/* Lightweight Architectural Grid */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-grid-pattern opacity-80 [mask-image:radial-gradient(ellipse_at_center,black_35%,transparent_80%)]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-1/4 h-[380px] w-[520px] -translate-x-1/2 rounded-full bg-teal-400/20 blur-[120px]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-28 right-0 h-[360px] w-[420px] rounded-full bg-orange-400/15 blur-[120px]"
+        className="pointer-events-none absolute inset-0 bg-grid-pattern opacity-75 [mask-image:radial-gradient(ellipse_at_center,black_35%,transparent_80%)]"
       />
 
       <div className="relative mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -91,7 +83,6 @@ export function Hero() {
               className="mb-5 inline-flex max-w-full items-center gap-2 rounded-full border border-teal-600/20 bg-white/75 px-3.5 py-1.5 text-xs font-medium text-teal-900 shadow-sm backdrop-blur-md"
             >
               <span className="relative flex h-2 w-2 shrink-0">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
               </span>
               <span className="truncate">
