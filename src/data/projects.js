@@ -73,7 +73,7 @@ export const projects = [
     featured: false,
     description:
       'A MERN-based travel and accommodation web application focused on providing a user-friendly interface for accommodation-related operations.',
-    techStack: ['MongoDB', 'Express.js', 'React.js', 'Node.js'],
+    techStack: ['Node.js', 'Express.js', 'MongoDB', 'EJS', 'Cloudinary', 'Leaflet'],
     features: [
       'Responsive user interface',
       'Accommodation listing and management',

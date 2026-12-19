@@ -9,7 +9,7 @@ export const skillCategories = [
     id: 'frontend',
     title: 'Frontend Development',
     iconName: 'Layout',
-    skills: ['React.js', 'HTML5', 'CSS3', 'Tailwind CSS'],
+    skills: ['React.js', 'HTML5', 'CSS3', 'Tailwind CSS', 'EJS'],
   },
   {
     id: 'backend',
@@ -32,12 +32,13 @@ export const skillCategories = [
       'Object-Oriented Programming',
       'DBMS',
       'Operating Systems',
+      'Computer Networks (CNS)',
     ],
   },
   {
     id: 'tools',
     title: 'Tools',
     iconName: 'Wrench',
-    skills: ['Git', 'GitHub', 'VS Code'],
+    skills: ['Git', 'GitHub', 'VS Code', 'Postman'],
   },
 ];

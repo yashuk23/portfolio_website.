@@ -116,6 +116,13 @@ export const achievements = [
     iconName: 'Database',
   },
   {
+    id: 'hackerrank-js',
+    title: 'HackerRank JavaScript Certification',
+    subtitle: 'Verified JavaScript programming skills',
+    category: 'Certification',
+    iconName: 'BadgeCheck',
+  },
+  {
     id: 'hackerrank-5star',
     title: '5-Star Java on HackerRank',
     subtitle: 'Top-tier problem solving in Java',
