@@ -21,7 +21,11 @@ function ProjectVisual({ project }) {
           src={project.image}
           alt={`${project.title} website preview`}
           loading="lazy"
-          className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+          className={`h-full w-full transition-transform duration-500 group-hover:scale-[1.03] ${
+            project.imageFit === 'contain'
+              ? 'object-contain p-1'
+              : 'object-cover object-top'
+          }`}
         />
       </div>
     );

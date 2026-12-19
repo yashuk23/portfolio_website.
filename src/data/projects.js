@@ -59,7 +59,8 @@ export const projects = [
     ],
     liveUrl: null,
     githubUrl: null,
-    image: '/images/smart-cane.svg',
+    image: '/images/smart-cane.jpg',
+    imageFit: 'contain',
     architectureSummary: {
       badge: 'ML + IoT + Mobile',
       highlights: ['80.42% Model Accuracy', 'Kalman Filter', 'FastAPI + Expo'],
